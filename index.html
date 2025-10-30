@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Conquer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="title-container">
+            <h1 class="game-title">Dice Conquer</h1>
+            <h2 class="game-subtitle">A Strategy Game</h2>
+        </div>
+        <div class="menu-buttons">
+            <button id="newGameBtn" class="menu-btn">
+                <img src="Resources/UI/newgame.png" alt="New Game">
+            </button>
+            <button id="continueBtn" class="menu-btn">
+                <img src="Resources/UI/loadgame.png" alt="Continue">
+            </button>
+            <button id="tutorialBtn" class="menu-btn" style="margin-top: 20px;">
+                <img src="Resources/UI/tutorial.png" alt="Tutorial">
+            </button>
+        </div>
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="https://buymeacoffee.com/giroshin" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+                     alt="Buy Me A Coffee"
+                     style="height: 50px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+            </a>
+        </div>
+    </div>
+
+    <!-- Scenario Selection Screen -->
+    <div id="scenarioScreen" class="screen">
+        <!-- Left Sidebar: Scenario List -->
+        <div class="scenario-sidebar">
+            <h2>SCENARIOS</h2>
+            <div id="scenarioList" class="scenario-list"></div>
+            <button id="backToMenuFromScenario" class="scenario-back-btn">← BACK</button>
+        </div>
+
+        <!-- Center: Map Display -->
+        <div class="scenario-map-container">
+            <div id="scenarioMapTitle" class="scenario-map-title" style="display: none;"></div>
+            <svg id="scenarioMap" viewBox="0 0 2048 1536" preserveAspectRatio="xMidYMid meet">
+                <!-- Scenario map rendered here -->
+            </svg>
+            <div class="scenario-map-hint">Select a scenario and click a faction</div>
+        </div>
+    </div>
+
+    <!-- Faction Selection Screen -->
+    <div id="factionScreen" class="screen">
+        <div class="faction-container">
+            <h2>Choose Your Faction</h2>
+            <div id="factionList" class="faction-list"></div>
+            <button id="backToMenuBtn" class="btn-secondary">Back</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <!-- Top Panel -->
+        <div class="top-panel">
+            <div class="player-info">
+                <img id="playerPortrait" src="" alt=""
+                     style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd700; margin-right: 15px;"
+                     onerror="this.style.display='none'">
+                <div>
+                    <span id="playerFaction" class="faction-name"></span>
+                    <br>
+                    <span id="playerTerritories" class="territory-count"></span>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="saveGameBtn" class="btn-small">Save</button>
+                <button id="quitGameBtn" class="btn-small">Quit</button>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="game-main">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="stat-box">
+                    <h3>Current Status</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Troops:</span>
+                        <span id="troopCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Recruit Dice:</span>
+                        <span id="diceMax" class="stat-value">1-3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Region Bonus:</span>
+                        <span id="regionBonus" class="stat-value">0</span>
+                    </div>
+                </div>
+
+                <div class="action-box">
+                    <h3>Actions</h3>
+                    <button id="recruitBtn" class="action-btn">Recruit Troops</button>
+                    <button id="endTurnBtn" class="action-btn">End Turn</button>
+                </div>
+
+                <div class="log-box">
+                    <h3>Battle Log</h3>
+                    <div id="battleLog" class="battle-log"></div>
+                </div>
+            </div>
+
+            <!-- Center: Map -->
+            <div class="map-container">
+                <svg id="gameMap" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet">
+                    <!-- Map dynamically generated by JavaScript -->
+                </svg>
+                <!-- Zoom Controls -->
+                <div class="zoom-controls">
+                    <button id="zoomInBtn" class="zoom-btn" title="Zoom In (Mouse Wheel)">+</button>
+                    <button id="zoomOutBtn" class="zoom-btn" title="Zoom Out (Mouse Wheel)">−</button>
+                    <button id="zoomResetBtn" class="zoom-btn" title="Reset Zoom">⌂</button>
+                </div>
+                <div class="map-hint">
+                    💡 Mouse Wheel: Zoom | Drag: Move
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="territory-info-box">
+                    <h3>Territory Info</h3>
+                    <div id="territoryInfo" class="territory-info">
+                        <p class="info-placeholder">Click on a territory</p>
+                    </div>
+                </div>
+
+                <div class="faction-status-box">
+                    <h3>Faction Status</h3>
+                    <div id="factionStatus" class="faction-status"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dice Modal -->
+        <div id="diceModal" class="modal">
+            <div class="modal-content">
+                <h2>Roll Dice</h2>
+                <div id="diceResult" class="dice-result"></div>
+                <p id="diceMessage" class="dice-message"></p>
+                <button id="closeDiceModal" class="btn-primary">OK</button>
+            </div>
+        </div>
+
+        <!-- Battle Modal -->
+        <div id="battleModal" class="modal">
+            <div class="modal-content">
+                <h2>Attack</h2>
+                <div id="battleInfo" class="battle-info"></div>
+                <div id="battleDiceResult" class="dice-result"></div>
+                <p id="battleMessage" class="battle-message"></p>
+                <button id="closeBattleModal" class="btn-primary">OK</button>
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <h2 id="gameOverTitle">Game Over</h2>
+                <p id="gameOverMessage"></p>
+                <div style="margin: 20px 0;">
+                    <a href="https://buymeacoffee.com/giroshin" target="_blank" rel="noopener noreferrer">
+                        <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+                             alt="Buy Me A Coffee"
+                             style="height: 50px; border-radius: 8px;">
+                    </a>
+                </div>
+                <button id="backToMenuFromGame" class="btn-primary">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Faction Confirmation Modal (Moved outside gameScreen for global access) -->
+    <div id="factionConfirmModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Faction</h2>
+            <p id="factionConfirmMessage" style="font-size: 18px; margin: 20px 0;"></p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <button id="factionConfirmYes" class="btn-primary">Yes</button>
+                <button id="factionConfirmNo" class="btn-secondary">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Overlay -->
+    <div id="tutorialOverlay" class="tutorial-overlay"></div>
+
+    <!-- Tutorial Tooltip -->
+    <div id="tutorialTooltip" class="tutorial-tooltip" style="display: none;">
+        <div class="tutorial-step-indicator">Step <span id="tutorialStepNumber">1</span> / <span id="tutorialTotalSteps">8</span></div>
+        <h3 id="tutorialTitle">Tutorial Title</h3>
+        <p id="tutorialText">Tutorial description text</p>
+        <div class="tutorial-buttons">
+            <button id="tutorialSkipBtn" class="tutorial-btn skip">Skip</button>
+            <button id="tutorialNextBtn" class="tutorial-btn">Next</button>
+        </div>
+    </div>
+
+    <script src="js/data.js?v=3.7"></script>
+    <script src="js/data-loader.js?v=3.7"></script>
+    <script src="js/map.js?v=3.7"></script>
+    <script src="js/ai.js?v=3.7"></script>
+    <script src="js/tutorial.js?v=3.7"></script>
+    <script src="js/game.js?v=3.7"></script>
+</body>
+</html>
