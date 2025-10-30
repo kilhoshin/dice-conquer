@@ -304,7 +304,7 @@ class DiceConquerGame {
         console.log('메시지 요소:', message);
 
         if (message) {
-            message.textContent = `${faction.name}(으)로 진행하시겠습니까?`;
+            message.textContent = `Start game as ${faction.name}?`;
             console.log('메시지 설정 완료:', message.textContent);
         } else {
             console.error('factionConfirmMessage 요소를 찾을 수 없습니다!');
